@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Health App</title>
+
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=DM+Serif+Display&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- 🌿 Glass Navbar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">MindEase</h1>
+
+            <nav>
+                <a href="{{ url_for('home') }}">Home</a>
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('signup') }}" class="btn-nav">Sign Up</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 🌿 Main Content Wrapper -->
+    <main class="main-container">
+        {% block content %}
+        <section class="carousel-section">
+
+            <div class="carousel" aria-label="Relaxing image gallery">
+                <div class="slides">
+                    <div class="slide active">
+                        <img src="{{ url_for('static', filename='images/calm1.jpg') }}" alt="Peaceful mountain lake">
+                    </div>
+                    <div class="slide">
+                        <img src="{{ url_for('static', filename='images/calm2.jpg') }}" alt="Calm ocean meditation">
+                    </div>
+                    <div class="slide">
+                        <img src="{{ url_for('static', filename='images/calm3.jpg') }}" alt="Relaxing park pathway">
+                    </div>
+                    <div class="slide">
+                        <img src="{{ url_for('static', filename='images/calm4.jpg') }}" alt="Waterfall wellness scene">
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Controls -->
+            <button class="prev">&#10094;</button>
+            <button class="next">&#10095;</button>
+
+            <!-- Dots -->
+            <div class="dots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+
+            </div>
+
+        </section>
+        {% endblock %}
+    </main>
+
+</body>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</html>
